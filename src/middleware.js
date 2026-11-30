@@ -2,7 +2,6 @@ import { NextResponse } from 'next/server';
 
 const locales = ['ar', 'tr'];
 
-// "/" gibi dilsiz adresleri hatırlanan dile (yoksa Arapça'ya) yönlendirir.
 export function middleware(req) {
   const { pathname } = req.nextUrl;
   if (locales.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) {
@@ -16,5 +15,5 @@ export function middleware(req) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|api|.*\\..*).*)'],
+  matcher: ['/((?!_next|api|.*\..*).*)'],
 };

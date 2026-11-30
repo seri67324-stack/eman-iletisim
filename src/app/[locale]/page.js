@@ -12,8 +12,9 @@ import { site, waLink } from '@/lib/site';
 const SERVICE_ICONS = ['smartphone', 'laptop', 'download', 'database'];
 const WHY_ICONS = ['shield', 'clock', 'tag', 'headphones'];
 
-export default function Home({ params }) {
-  const locale = params.locale;
+export default async function Home({ params }) {
+  const resolvedParams = await params;
+  const locale = resolvedParams?.locale;
   const t = getDictionary(locale);
   const wa = waLink(t.waMessage);
 
@@ -29,7 +30,6 @@ export default function Home({ params }) {
 
   return (
     <>
-      {/* HERO */}
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-text rise">
@@ -75,7 +75,6 @@ export default function Home({ params }) {
         </div>
       </section>
 
-      {/* SERVICES */}
       <section id="services" className="container section">
         <div className="section-head">
           <h2>{t.servicesTitle}</h2>
@@ -100,16 +99,10 @@ export default function Home({ params }) {
         </div>
       </section>
 
-      {/* INTERACTIVE PRICE ESTIMATOR */}
       <PriceEstimator t={t} locale={locale} />
-
-      {/* EXTERNAL TRACKING PORTAL LINK (qrcodesy.site) */}
       <RepairTracker t={t} locale={locale} />
-
-      {/* TRADE-IN & PRE-EVALUATION */}
       <TradeInEstimator t={t} locale={locale} />
 
-      {/* WHY US */}
       <section className="container section">
         <div className="why">
           <h2>{t.whyTitle}</h2>
@@ -127,7 +120,6 @@ export default function Home({ params }) {
         </div>
       </section>
 
-      {/* STATS */}
       <section className="container section-tight">
         <div className="stats-grid">
           {statsData.map(([num, label, colorClass]) => (
@@ -141,13 +133,9 @@ export default function Home({ params }) {
         </div>
       </section>
 
-      {/* FILTERABLE PRODUCTS */}
       <ProductCatalog t={t} locale={locale} />
-
-      {/* EMERGENCY & LIQUID SPILL GUIDE */}
       <EmergencyGuide t={t} locale={locale} />
 
-      {/* LOCATION (GAZİANTEP DÜZTEPE) & REVIEWS */}
       <section id="location" className="container section-tight">
         <div className="reviews">
           <div className="reviews-top">
@@ -193,10 +181,8 @@ export default function Home({ params }) {
         </div>
       </section>
 
-      {/* FAQ */}
       <FaqSection t={t} />
 
-      {/* CTA */}
       <section className="container section-end">
         <div className="cta">
           <h2>{t.ctaTitle}</h2>
