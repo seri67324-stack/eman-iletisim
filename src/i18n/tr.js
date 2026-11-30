@@ -1,8 +1,8 @@
 const tr = {
   meta: {
-    title: 'Eman İletişim | İstanbul Telefon ve Bilgisayar Tamiri',
+    title: 'Eman İletişim | Gaziantep Düztepe Telefon ve Bilgisayar Tamiri',
     description:
-      "İstanbul'da telefon, bilgisayar ve laptop tamiri: ekran, batarya değişimi, format, veri kurtarma. Arapça ve Türkçe hizmet.",
+      "Gaziantep Düztepe Mahallesi'nde telefon, bilgisayar ve laptop tamiri: ekran, batarya değişimi, format, veri kurtarma. Arapça ve Türkçe hizmet.",
   },
   dir: 'ltr',
   langBtn: 'العربية',
@@ -17,19 +17,19 @@ const tr = {
     ['Fiyat Hesapla', '#estimator'],
     ['Arıza Takip', '#tracker'],
     ['Ürünler', '#products'],
-    ['SSS', '#faq'],
+    ['Konum & Yorum', '#location'],
     ['İletişim', '#contact'],
   ],
-  heroTag: 'İstanbul · Telefon ve bilgisayar servisi',
-  heroTitle: "İstanbul'da telefon ve bilgisayar tamirinde güven ve hız",
+  heroTag: 'Gaziantep · Düztepe Mahallesi · Telefon ve bilgisayar servisi',
+  heroTitle: "Gaziantep Düztepe'de telefon ve bilgisayar tamirinde güven ve hız",
   heroSub:
-    'Uzman teknisyenler, şeffaf fiyatlandırma ve özenli işçilik. Hem Türkçe hem Arapça destekle cihazınızı güvenle teslim edin.',
+    'Düztepe Mahallesi merkezli teknik servisimizde uzman teknisyenler, şeffaf fiyatlandırma ve özenli işçilikle Arapça ve Türkçe hizmet veriyoruz.',
   heroHighlights: [
+    'Gaziantep / Düztepe Mahallesi',
     '6 Aya Varan İşçilik Garantisi',
     'Ön Onaysız İşlem Yapılmaz',
-    'Veri Gizliliği Taahhüdü',
   ],
-  floatBadge: 'Cihazınızı online takip edin',
+  floatBadge: 'Cihazınızı qrcodesy.site üzerinden takip edin',
   servicesTitle: 'Hizmetlerimiz',
   servicesSub: 'Telefonunuz ve bilgisayarınız için ihtiyacınız olan her şey tek yerde.',
   more: 'Fiyat Tahmini Al →',
@@ -58,7 +58,7 @@ const tr = {
   whyTitle: 'Neden Eman İletişim?',
   why: [
     ['Güvenilirlik', 'Cihazınıza ve kişisel verilerinize özenle yaklaşır, onayınız olmadan parça değişimi yapmayız.'],
-    ['Hız', 'Yaygın ekran, batarya ve bakım işlemlerinde çoğu onarımı aynı gün tamamlamayı hedefleriz.'],
+    ['Hız', 'Düztepe servis noktamızda yaygın ekran, batarya ve bakım işlemlerinde çoğu onarımı aynı gün tamamlarız.'],
     ['Açık fiyat', 'İşe başlamadan önce tahmini fiyat ve parça seçeneği hakkında net bilgi veririz.'],
     ['Kendi dilinizde', 'Arapça ve Türkçe iletişim sayesinde teknik detayları kendi dilinizde net öğrenirsiniz.'],
   ],
@@ -94,24 +94,15 @@ const tr = {
     askQuoteBtn: "Bu Seçimle WhatsApp'tan Sor",
   },
   tracker: {
-    badge: 'Canlı Servis Sorgulama',
-    title: 'Arıza & Servis Takip',
+    badge: 'Özel Servis Takip Sistemi · qrcodesy.site',
+    title: 'Arıza & Servis Takip Portalı',
     subtitle:
-      'Servis fiş numaranızı girerek cihazınızın güncel durumunu kontrol edin. Hızlı deneme için örnek kodlara tıklayabilirsiniz.',
-    placeholder: 'Örn: EMN-1042',
-    submitBtn: 'Durumu Sorgula',
-    sampleLabel: 'Örnek kayıt kodları:',
-    notFound:
-      'Bu kodla kayıt bulunamadı. Örnek kodlardan birini deneyebilir veya WhatsApp üzerinden servis fiş numaranızı iletebilirsiniz.',
-    statusLabel: 'Güncel Durum',
-    updatedLabel: 'Son Güncelleme',
-    estimateLabel: 'Tahmini Bilgi',
-    statuses: {
-      diagnosing: 'İnceleme & Arıza Tespiti',
-      testing: 'Onarım & Kalite Testi',
-      ready: 'Teslime Hazır',
-    },
-    askStatusWa: 'Servis Durumunu WhatsApp’tan Sor',
+      'Canlı arıza ve servis takip işlemleriniz özel takip siteniz olan qrcodesy.site üzerinden yürütülmektedir. Aşağıdaki bağlantıyla doğrudan takip ekranına veya yönetim paneline geçebilirsiniz.',
+    portalBtn: 'qrcodesy.site Takip Ekranını Aç',
+    adminBtn: 'Yönetim Paneli (Admin)',
+    portalNote:
+      'Servis fiş numaranızla anlık durum sorgulamak için qrcodesy.site adresini kullanabilir veya takip numaranızı WhatsApp üzerinden bize iletebilirsiniz.',
+    askStatusWa: 'Takip Kodu ile WhatsApp’tan Sor',
   },
   productsTitle: 'Öne Çıkan Ürünler',
   productsSub: 'Test edilmiş cihazlar ve günlük kullanımda fark yaratan güvenilir aksesuarlar.',
@@ -158,9 +149,15 @@ const tr = {
     },
   ],
   askWa: "WhatsApp'tan sor",
-  reviewsTitle: 'Müşteri Memnuniyeti & Yorumlar',
+  locationTitle: 'Gaziantep Düztepe Konum & Müşteri Yorumları',
+  locationSub:
+    'Düztepe Mahallesi / Gaziantep adresimiz için harita bağlantısı ve Google İşletme Profili yorum entegrasyonu hazır durumdadır.',
+  mapTitle: 'Mağaza Konumu — Düztepe Mahallesi, Gaziantep',
+  mapDesc:
+    'Gaziantep Düztepe Mahallesi bölgesindeki mağazamıza ulaşım ve harita tarifi için aşağıdaki bağlantıyı kullanabilirsiniz.',
+  mapBtn: "Google Haritalar'da Aç",
   reviewsNote:
-    'Google İşletme Profili bağlantısı tamamlandığında canlı Google puanı ve yorum akışı burada otomatik senkronize edilecektir.',
+    'Google İşletme Profili bağlantısı tamamlandığında Düztepe şubemize ait canlı Google puanı ve yorum akışı burada otomatik senkronize edilecektir.',
   reviewsSummaryScore: '4,9 / 5,0',
   reviewsSummarySub: 'Tamir & Teknik Destek Memnuniyeti',
   testimonials: [
@@ -181,8 +178,16 @@ const tr = {
     },
   ],
   faqTitle: 'Sıkça Sorulan Sorular',
-  faqSub: 'Tamir süreci, garanti koşulları ve dil desteği hakkında merak edilenler.',
+  faqSub: 'Tamir süreci, garanti koşulları, Düztepe konumu ve dil desteği hakkında merak edilenler.',
   faqs: [
+    {
+      q: 'Cihazımın arıza takibini nereden yapabilirim?',
+      a: 'Arıza takip işlemleriniz qrcodesy.site üzerinden yürütülmektedir; doğrudan takip ekranına geçebilir veya WhatsApp üzerinden destek alabilirsiniz.',
+    },
+    {
+      q: 'Mağazanız Gaziantep’te nerede bulunuyor?',
+      a: 'Hizmet noktamız Gaziantep Düztepe Mahallesi sınırları içindedir; harita kartındaki bağlantı ile konum detaylarına ulaşabilirsiniz.',
+    },
     {
       q: 'Onarım sırasında verilerim güvende kalır mı?',
       a: 'Evet. Kişisel verilerinize ve dosyalarınıza gizlilik esaslarıyla yaklaşırız; yazılım/format gerektiren durumlarda mutlaka önceden bilgi veririz.',
@@ -191,31 +196,26 @@ const tr = {
       q: 'Hangi dillerde hizmet veriyorsunuz?',
       a: 'Tüm teknik danışmanlık, arıza bilgilendirmesi ve servis takibi süreçlerini hem Türkçe hem Arapça olarak yürütüyoruz.',
     },
-    {
-      q: 'Yapılan tamirlerde garanti var mı?',
-      a: 'Değiştirilen parça ve işçilik türüne göre 6 aya varan servis garantisi sunuyoruz.',
-    },
-    {
-      q: 'Fiyat bilgisi nasıl netleşiyor?',
-      a: 'Ön fiyat hesaplayıcı ve WhatsApp üzerinden model/arıza bilgisiyle tahmini aralık paylaşır, cihaz incelemesi sonrası net tutarı onayınıza sunarız.',
-    },
   ],
   ctaTitle: 'Cihazınız tamir mi istiyor?',
-  ctaSub: 'Hemen arayın veya WhatsApp üzerinden cihaz modelini yazın; dakikalar içinde bilgi alın.',
-  footAbout: 'İstanbul’da telefon ve bilgisayar tamiri, bakım ve aksesuar çözümleri.',
+  ctaSub: 'Gaziantep Düztepe’deki servisimizle hemen iletişime geçin veya WhatsApp üzerinden cihaz modelini yazın.',
+  footAbout: 'Gaziantep Düztepe Mahallesi’nde telefon ve bilgisayar tamiri, bakım ve aksesuar çözümleri.',
   quickLinksTitle: 'Hızlı Menü',
   contactTitle: 'İletişim & Talep Formu',
-  addrSoon: 'Adres: yakında',
+  addrSoon: 'Düztepe Mahallesi, Gaziantep',
   emailPlaceholder: 'iletisim@emaniletisim.com',
   hoursTitle: 'Çalışma Saatleri',
   hoursPlaceholder: 'Pzt–Cmt: 09:30 – 20:00',
   form: {
     namePlaceholder: 'Adınız Soyadınız',
+    emailPlaceholder: 'E-posta Adresiniz (İsteğe bağlı)',
     phoneOrModelPlaceholder: 'Cihaz Modeli & Kısa Arıza Notu (Örn: iPhone 12 ekran)',
-    sendWaBtn: 'Talebi WhatsApp ile Gönder',
+    sendApiAndWaBtn: 'E-posta Gönder & WhatsApp Aç',
     validationError: 'Lütfen adınızı ve cihaz/arıza bilgisini yazın.',
-    sentHint: 'WhatsApp mesajınız hazırlandı; açılan pencerede gönderebilirsiniz.',
+    emailSentHint: 'Talebiniz e-posta API rotasına iletildi.',
+    emailFallbackHint:
+      'E-posta API anahtarı henüz tanımlanmadı; WhatsApp yönlendirmesi hazırlandı.',
   },
-  waMessage: 'Merhaba, Eman İletişim hizmetleri hakkında bilgi almak istiyorum.',
+  waMessage: 'Merhaba Eman İletişim (Gaziantep / Düztepe), hizmetleriniz hakkında bilgi almak istiyorum.',
 };
 export default tr;

@@ -1297,3 +1297,57 @@ h2 {
     padding: 0;
   }
 }
+
+.tracker-portal-card {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.tracker-portal-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tracker-portal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.location-map-box {
+  background: linear-gradient(135deg, #eef9fb 0%, #f9ecf5 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.location-map-box h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.location-map-box p {
+  font-size: 14px;
+  color: var(--text-soft);
+  max-width: 600px;
+}
+
+.reviews-sync-note {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+@media (max-width: 900px) {
+  .tracker-portal-card {
+    grid-template-columns: 1fr;
+  }
+}

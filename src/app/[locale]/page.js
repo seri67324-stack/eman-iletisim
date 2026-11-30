@@ -21,6 +21,10 @@ export default function Home({ params }) {
     [t.statsValuesExtra[0], t.statsLabels[2], 'navy'],
   ];
 
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    'Düztepe Mahallesi Gaziantep'
+  )}`;
+
   return (
     <>
       {/* HERO */}
@@ -55,7 +59,12 @@ export default function Home({ params }) {
           <div className="hero-visual">
             <div className="hero-card floaty">
               <LogoMark width={290} />
-              <a href="#tracker" className="float-badge">
+              <a
+                href={site.trackingPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="float-badge"
+              >
                 <span className="dot" />
                 {t.floatBadge}
               </a>
@@ -92,7 +101,7 @@ export default function Home({ params }) {
       {/* INTERACTIVE PRICE ESTIMATOR */}
       <PriceEstimator t={t} locale={locale} />
 
-      {/* INTERACTIVE REPAIR TRACKER */}
+      {/* EXTERNAL TRACKING PORTAL LINK (qrcodesy.site) */}
       <RepairTracker t={t} locale={locale} />
 
       {/* WHY US */}
@@ -130,13 +139,13 @@ export default function Home({ params }) {
       {/* FILTERABLE PRODUCTS */}
       <ProductCatalog t={t} locale={locale} />
 
-      {/* REVIEWS & TESTIMONIALS */}
-      <section className="container section-tight">
+      {/* LOCATION (GAZİANTEP DÜZTEPE) & REVIEWS */}
+      <section id="location" className="container section-tight">
         <div className="reviews">
           <div className="reviews-top">
             <div>
-              <h2>{t.reviewsTitle}</h2>
-              <p>{t.reviewsNote}</p>
+              <h2>{t.locationTitle}</h2>
+              <p>{t.locationSub}</p>
             </div>
             <div className="score-card" dir="ltr">
               <strong>{t.reviewsSummaryScore}</strong>
@@ -144,6 +153,23 @@ export default function Home({ params }) {
               <small>{t.reviewsSummarySub}</small>
             </div>
           </div>
+
+          <div className="location-map-box">
+            <div>
+              <h3>{t.mapTitle}</h3>
+              <p>{t.mapDesc}</p>
+            </div>
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-navy btn-lg"
+            >
+              <span>{t.mapBtn}</span>
+            </a>
+          </div>
+
+          <p className="reviews-sync-note">{t.reviewsNote}</p>
 
           <div className="testimonials-grid">
             {t.testimonials.map((item) => (

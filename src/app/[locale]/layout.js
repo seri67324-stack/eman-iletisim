@@ -44,7 +44,7 @@ export default function LocaleLayout({ children, params }) {
     name: `${site.name} | ${site.nameAr}`,
     telephone: site.phone,
     url: `${site.url}/${locale}`,
-    areaServed: 'İstanbul',
+    areaServed: ['Gaziantep', 'Düztepe Mahallesi'],
     description: t.meta.description,
     ...(site.email ? { email: site.email } : {}),
     ...(site.address
@@ -52,7 +52,7 @@ export default function LocaleLayout({ children, params }) {
           address: {
             '@type': 'PostalAddress',
             streetAddress: site.address,
-            addressLocality: 'İstanbul',
+            addressLocality: 'Gaziantep',
             addressCountry: 'TR',
           },
         }
