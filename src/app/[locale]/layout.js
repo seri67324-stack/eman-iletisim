@@ -38,7 +38,6 @@ export default function LocaleLayout({ children, params }) {
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
-  // schema.org LocalBusiness (adres/e-posta belli olunca site.js'e ekleyin)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
@@ -49,7 +48,14 @@ export default function LocaleLayout({ children, params }) {
     description: t.meta.description,
     ...(site.email ? { email: site.email } : {}),
     ...(site.address
-      ? { address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'İstanbul', addressCountry: 'TR' } }
+      ? {
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: site.address,
+            addressLocality: 'İstanbul',
+            addressCountry: 'TR',
+          },
+        }
       : {}),
   };
 
@@ -59,7 +65,7 @@ export default function LocaleLayout({ children, params }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Header locale={locale} t={t} />
         <main id="top">{children}</main>
-        <Footer t={t} />
+        <Footer t={t} locale={locale} />
         <WhatsAppButton message={t.waMessage} />
       </body>
     </html>

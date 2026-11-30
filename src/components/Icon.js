@@ -11,6 +11,12 @@ const PATHS = {
   clock: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
   tag: 'M3 12V3h9l9 9-9 9zM7.5 7.5h.01',
   headphones: 'M3 14a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-2v-6h4M3 14v4a2 2 0 0 0 2 2h2v-6H3',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  close: 'M18 6L6 18M6 6l12 12',
+  search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35',
+  check: 'M20 6L9 17l-5-5',
+  wrench:
+    'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
 };
 
 export default function Icon({ name, size = 24, stroke = 'currentColor', width = 2 }) {
@@ -26,7 +32,7 @@ export default function Icon({ name, size = 24, stroke = 'currentColor', width =
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d={PATHS[name]} />
+      <path d={PATHS[name] || PATHS.wrench} />
     </svg>
   );
 }

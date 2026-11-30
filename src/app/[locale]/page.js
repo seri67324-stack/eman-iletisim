@@ -1,15 +1,25 @@
 import Icon from '@/components/Icon';
 import LogoMark from '@/components/Logo';
+import PriceEstimator from '@/components/PriceEstimator';
+import RepairTracker from '@/components/RepairTracker';
+import ProductCatalog from '@/components/ProductCatalog';
+import FaqSection from '@/components/FaqSection';
 import { getDictionary } from '@/i18n';
 import { site, waLink } from '@/lib/site';
 
 const SERVICE_ICONS = ['smartphone', 'laptop', 'download', 'database'];
 const WHY_ICONS = ['shield', 'clock', 'tag', 'headphones'];
-const PRODUCT_ICONS = ['smartphone', 'laptop', 'headphones'];
 
 export default function Home({ params }) {
-  const t = getDictionary(params.locale);
+  const locale = params.locale;
+  const t = getDictionary(locale);
   const wa = waLink(t.waMessage);
+
+  const statsData = [
+    [site.stats.customers, t.statsLabels[0], 'teal'],
+    [site.stats.repairs, t.statsLabels[1], 'purple'],
+    [t.statsValuesExtra[0], t.statsLabels[2], 'navy'],
+  ];
 
   return (
     <>
@@ -20,6 +30,16 @@ export default function Home({ params }) {
             <span className="tag">{t.heroTag}</span>
             <h1>{t.heroTitle}</h1>
             <p>{t.heroSub}</p>
+
+            <ul className="hero-perks">
+              {t.heroHighlights.map((perk) => (
+                <li key={perk}>
+                  <Icon name="check" size={16} stroke="#0e7c8a" width={2.5} />
+                  <span>{perk}</span>
+                </li>
+              ))}
+            </ul>
+
             <div className="btn-row">
               <a className="btn btn-teal btn-lg" href={`tel:${site.phone}`}>
                 <Icon name="phone" size={20} />
@@ -31,13 +51,14 @@ export default function Home({ params }) {
               </a>
             </div>
           </div>
+
           <div className="hero-visual">
             <div className="hero-card floaty">
-              <LogoMark width={300} />
-              <div className="float-badge">
+              <LogoMark width={290} />
+              <a href="#tracker" className="float-badge">
                 <span className="dot" />
                 {t.floatBadge}
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -50,18 +71,29 @@ export default function Home({ params }) {
           <p>{t.servicesSub}</p>
         </div>
         <div className="grid">
-          {t.services.map(([title, text], i) => (
-            <a key={title} href="#" className="card service-card">
-              <span className="icon-box">
-                <Icon name={SERVICE_ICONS[i]} size={28} stroke="#fff" />
-              </span>
+          {t.services.map(([title, text, sla], i) => (
+            <div key={title} className="card service-card">
+              <div className="service-top">
+                <span className="icon-box">
+                  <Icon name={SERVICE_ICONS[i]} size={28} stroke="#fff" />
+                </span>
+                <span className="sla-badge">{sla}</span>
+              </div>
               <h3>{title}</h3>
               <p>{text}</p>
-              <span className="more">{t.more}</span>
-            </a>
+              <a href="#estimator" className="more">
+                {t.more}
+              </a>
+            </div>
           ))}
         </div>
       </section>
+
+      {/* INTERACTIVE PRICE ESTIMATOR */}
+      <PriceEstimator t={t} locale={locale} />
+
+      {/* INTERACTIVE REPAIR TRACKER */}
+      <RepairTracker t={t} locale={locale} />
 
       {/* WHY US */}
       <section className="container section">
@@ -81,53 +113,54 @@ export default function Home({ params }) {
         </div>
       </section>
 
-      {/* COUNTERS */}
+      {/* STATS */}
       <section className="container section-tight">
-        <div className="grid">
-          {t.stats.map(([num, label], i) => (
+        <div className="stats-grid">
+          {statsData.map(([num, label, colorClass]) => (
             <div key={label} className="stat">
-              <div className={`stat-num ${i ? 'purple' : 'teal'}`}>{num}</div>
+              <div className={`stat-num ${colorClass}`} dir="ltr">
+                {num}
+              </div>
               <div>{label}</div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* PRODUCTS */}
-      <section id="products" className="container section-tight">
-        <div className="row-between">
-          <h2>{t.productsTitle}</h2>
-          <a href="#" className="more">
-            {t.allProducts}
-          </a>
-        </div>
-        <div className="grid">
-          {t.products.map(([cat, name], i) => (
-            <div key={name} className="card product-card">
-              <div className="product-img">
-                <Icon name={PRODUCT_ICONS[i]} size={64} stroke="#1B2A5C" width={1.5} />
-              </div>
-              <div className="product-body">
-                <span className="cat">{cat}</span>
-                <h3>{name}</h3>
-                <span>{t.price}</span>
-                <a className="btn btn-green btn-block" href={wa}>
-                  {t.askWa}
-                </a>
-              </div>
+      {/* FILTERABLE PRODUCTS */}
+      <ProductCatalog t={t} locale={locale} />
+
+      {/* REVIEWS & TESTIMONIALS */}
+      <section className="container section-tight">
+        <div className="reviews">
+          <div className="reviews-top">
+            <div>
+              <h2>{t.reviewsTitle}</h2>
+              <p>{t.reviewsNote}</p>
             </div>
-          ))}
+            <div className="score-card" dir="ltr">
+              <strong>{t.reviewsSummaryScore}</strong>
+              <span>★★★★★</span>
+              <small>{t.reviewsSummarySub}</small>
+            </div>
+          </div>
+
+          <div className="testimonials-grid">
+            {t.testimonials.map((item) => (
+              <article key={item.author} className="testimonial-card">
+                <div className="testimonial-head">
+                  <strong>{item.author}</strong>
+                  <span className="testimonial-tag">{item.tag}</span>
+                </div>
+                <p>“{item.text}”</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* REVIEWS */}
-      <section className="container section-tight">
-        <div className="reviews">
-          <h2>{t.reviewsTitle}</h2>
-          <p>{t.reviewsNote}</p>
-          <div className="slot">{t.reviewsSlot}</div>
-        </div>
-      </section>
+      {/* FAQ */}
+      <FaqSection t={t} />
 
       {/* CTA */}
       <section className="container section-end">
