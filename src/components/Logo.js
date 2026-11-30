@@ -1,14 +1,16 @@
-// Orijinal logo işareti: public/logo-mark.png (şeffaf arka planlı).
-// Yazı kısmı canlı metin olarak Header/Footer'da yazılır (dile göre).
-export default function LogoMark({ width = 64 }) {
+export default function LogoMark({ width = 56 }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/logo-mark.png"
-      alt=""
+    <svg
       width={width}
-      height={Math.round((width * 318) / 435)}
-      style={{ display: 'block', height: 'auto' }}
-    />
+      height={width}
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      style={{ display: 'block', flexShrink: 0 }}
+    >
+      <circle cx="24" cy="36" r="16" stroke="#2bb5c4" strokeWidth="6" />
+      <circle cx="40" cy="36" r="16" stroke="#9b3f96" strokeWidth="6" />
+      <path d="M18 20a18 18 0 0 1 28 0" stroke="#0e7c8a" strokeWidth="5" strokeLinecap="round" />
+    </svg>
   );
 }
