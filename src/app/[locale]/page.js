@@ -2,7 +2,9 @@ import Icon from '@/components/Icon';
 import LogoMark from '@/components/Logo';
 import PriceEstimator from '@/components/PriceEstimator';
 import RepairTracker from '@/components/RepairTracker';
+import TradeInEstimator from '@/components/TradeInEstimator';
 import ProductCatalog from '@/components/ProductCatalog';
+import EmergencyGuide from '@/components/EmergencyGuide';
 import FaqSection from '@/components/FaqSection';
 import { getDictionary } from '@/i18n';
 import { site, waLink } from '@/lib/site';
@@ -58,7 +60,7 @@ export default function Home({ params }) {
 
           <div className="hero-visual">
             <div className="hero-card floaty">
-              <LogoMark width={290} />
+              <LogoMark width={295} />
               <a
                 href={site.trackingPortalUrl}
                 target="_blank"
@@ -104,6 +106,9 @@ export default function Home({ params }) {
       {/* EXTERNAL TRACKING PORTAL LINK (qrcodesy.site) */}
       <RepairTracker t={t} locale={locale} />
 
+      {/* TRADE-IN & PRE-EVALUATION */}
+      <TradeInEstimator t={t} locale={locale} />
+
       {/* WHY US */}
       <section className="container section">
         <div className="why">
@@ -138,6 +143,9 @@ export default function Home({ params }) {
 
       {/* FILTERABLE PRODUCTS */}
       <ProductCatalog t={t} locale={locale} />
+
+      {/* EMERGENCY & LIQUID SPILL GUIDE */}
+      <EmergencyGuide t={t} locale={locale} />
 
       {/* LOCATION (GAZİANTEP DÜZTEPE) & REVIEWS */}
       <section id="location" className="container section-tight">

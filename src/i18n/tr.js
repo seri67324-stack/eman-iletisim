@@ -216,6 +216,54 @@ const tr = {
     emailFallbackHint:
       'E-posta API anahtarı henüz tanımlanmadı; WhatsApp yönlendirmesi hazırlandı.',
   },
+  emergencyGuide: {
+    badge: 'Acil Durum & Sıvı Teması Rehberi',
+    title: 'Cihazınıza Sıvı Döküldüğünde İlk Adımlar',
+    subtitle:
+      'Gaziantep Düztepe servisimize getirene kadar cihazınızdaki kısa devre ve oksitlenme riskini azaltmak için şu adımları izleyin:',
+    steps: [
+      {
+        title: 'Gücü Hemen Kesin',
+        desc: 'Cihaz açıksa kapatın, şarj kablosunu ve bağlı aksesuarları derhal çıkarın.',
+      },
+      {
+        title: 'Şarja Takmayın & Açmayın',
+        desc: 'Kuruduğundan emin olmadan açma tuşuna basmayın veya prize takarak test etmeyin.',
+      },
+      {
+        title: 'Sıvıyı Dışarı Süzün',
+        desc: 'Portları aşağı bakacak şekilde nazikçe tutun; saç kurutma makinesi gibi yüksek ısı uygulamayın.',
+      },
+      {
+        title: 'Hızlı Servis Desteği Alın',
+        desc: 'Oksitlenme yayılmadan Düztepe teknik servisimizle iletişime geçip ön inceleme planlayın.',
+      },
+    ],
+    warningNote: 'Not: Pirinç içine koymak toz/nişasta kalıntısı bırakabilir; vakit kaybetmeden teknik kontrol en güvenli yoldur.',
+    ctaBtn: 'Acil Destek İçin WhatsApp Yaz',
+  },
+  tradeIn: {
+    badge: 'Takas & Ön Değerlendirme',
+    title: 'Cihazınızı Getirin, Ön Değer Aralığını Görün',
+    subtitle:
+      'Eski telefon veya laptopunuz için cihaz türüne ve genel durumuna göre tahmini ön değerlendirme aralığını görün.',
+    deviceLabel: 'Mevcut Cihaz Türü',
+    devices: {
+      phone: 'Telefon',
+      laptop: 'Laptop',
+    },
+    conditionLabel: 'Genel Durum',
+    conditions: {
+      good: 'Temiz / Sorunsuz',
+      fair: 'Orta / Kozmetik İzli',
+      broken: 'Ekran veya Parça Arızalı',
+    },
+    modelLabel: 'Marka / Model Notu',
+    modelPlaceholder: 'Örn: iPhone 12 128GB veya Lenovo i5',
+    estimateLabel: 'Tahmini Ön Değer Aralığı',
+    note: 'Ön değer aralığı bilgilendirme amaçlıdır; kesin teklif Düztepe mağazamızda yapılacak fiziksel ve donanımsal test sonrası verilir.',
+    ctaBtn: "Bu Bilgiyle WhatsApp'tan Ön Teklif Al",
+  },
   waMessage: 'Merhaba Eman İletişim (Gaziantep / Düztepe), hizmetleriniz hakkında bilgi almak istiyorum.',
 };
 export default tr;

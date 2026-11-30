@@ -1351,3 +1351,95 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.tradein-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.tradein-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tradein-summary {
+  background: linear-gradient(155deg, #f3f9fc 0%, #f9eef7 100%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.emergency-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.emergency-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.emergency-step-card {
+  background: #f8faff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal-dark), var(--purple));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emergency-step-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.emergency-step-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.emergency-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.emergency-warning {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  max-width: 640px;
+}
+
+@media (max-width: 900px) {
+  .tradein-grid {
+    grid-template-columns: 1fr;
+  }
+}
