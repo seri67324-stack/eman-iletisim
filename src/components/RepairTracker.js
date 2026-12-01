@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import useInView from './useInView';
 import { fmt, site, waLink } from '@/lib/site';
@@ -12,14 +12,18 @@ export default function RepairTracker({ t, locale }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [code, setCode] = useState('');
+  const [lookup, setLookup] = useState({ state: 'idle', error: '', step: null });
+  const abortRef = useRef(null);
+  const tk = t.tracking;
+  const live = lookup.state === 'ok';
 
   // Görünür olunca adımları otomatik ilerlet.
   useEffect(() => {
-    if (!seen || paused) return undefined;
+    if (!seen || paused || live || lookup.state === 'loading') return undefined;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
     const id = setInterval(() => setActive((a) => (a + 1) % tl.steps.length), 2400);
     return () => clearInterval(id);
-  }, [seen, paused, tl.steps.length]);
+  }, [seen, paused, live, lookup.state, tl.steps.length]);
 
   const waMsg =
     locale === 'ar'
@@ -27,6 +31,41 @@ export default function RepairTracker({ t, locale }) {
       : 'Merhaba Eman İletişim (Gaziantep / Düztepe), takip sistemindeki cihazımın durumunu sormak istiyorum.';
   const codeHref = waLink(code.trim() ? fmt(tl.codeMsg, code.trim()) : waMsg);
   const pct = (active / (tl.steps.length - 1)) * 100;
+
+  const onCode = (v) => {
+    setCode(v);
+    if (lookup.state !== 'idle') setLookup({ state: 'idle', error: '', step: null });
+  };
+
+  const runLookup = async (e) => {
+    e.preventDefault();
+    const c = code.trim();
+    if (!/^[A-Za-z0-9-]{3,24}$/.test(c)) {
+      setLookup({ state: 'error', error: 'invalid', step: null });
+      return;
+    }
+    abortRef.current?.abort();
+    const ctrl = new AbortController();
+    abortRef.current = ctrl;
+    setLookup({ state: 'loading', error: '', step: null });
+    try {
+      const res = await fetch(`/api/track?code=${encodeURIComponent(c)}`, { signal: ctrl.signal, cache: 'no-store' });
+      const data = await res.json().catch(() => ({}));
+      if (data.ok && Number.isInteger(data.step)) {
+        const step = Math.min(Math.max(data.step, 0), tl.steps.length - 1);
+        setPaused(true);
+        setActive(step);
+        setLookup({ state: 'ok', error: '', step });
+      } else {
+        setLookup({ state: 'error', error: data.error || 'error', step: null });
+      }
+    } catch (err) {
+      if (err?.name !== 'AbortError') setLookup({ state: 'error', error: 'error', step: null });
+    }
+  };
+
+  useEffect(() => () => abortRef.current?.abort(), []);
+  const errorText = { invalid: tk.invalid, not_found: tk.notFound, rate_limited: tk.rateLimited, unavailable: tk.unavailable }[lookup.error] || tk.error;
 
   return (
     <section id="tracker" className="container section">
@@ -63,7 +102,7 @@ export default function RepairTracker({ t, locale }) {
 
         <ol className="stepper" style={{ '--pct': `${pct}%` }}>
           <li className="stepper-line" aria-hidden="true">
-            <span style={{ width: `${pct}%` }} />
+            <span style={{ '--k': pct / 100 }} />
           </li>
           {tl.steps.map(([title, desc], i) => (
             <li key={title} className={`step ${i < active ? 'done' : ''} ${i === active ? 'current' : ''}`}>
@@ -80,16 +119,37 @@ export default function RepairTracker({ t, locale }) {
 
         <div className="code-row">
           <label htmlFor="trk-code" className="control-label">{tl.codeLabel}</label>
-          <div className="code-form">
+          <form className="code-form" onSubmit={runLookup} noValidate>
             <div className="input-wrap">
               <Icon name="search" size={18} />
-              <input id="trk-code" type="text" value={code} onChange={(e) => setCode(e.target.value)} placeholder={tl.codePlaceholder} dir="ltr" />
+              <input id="trk-code" type="text" value={code} onChange={(e) => onCode(e.target.value)} placeholder={tl.codePlaceholder} dir="ltr" autoComplete="off" maxLength={24} />
             </div>
-            <a href={codeHref} className="btn btn-green btn-lg">
-              <Icon name="whatsapp" size={20} />
-              <span>{tl.codeBtn}</span>
-            </a>
+            <button type="submit" className="btn btn-teal btn-lg" disabled={lookup.state === 'loading'}>
+              <Icon name="search" size={20} />
+              <span>{lookup.state === 'loading' ? tk.loading : tk.lookupBtn}</span>
+            </button>
+          </form>
+
+          <div className="track-status" aria-live="polite">
+            {lookup.state === 'loading' && (
+              <div className="skeleton-box" aria-hidden="true">
+                <span className="skeleton skeleton-line" />
+                <span className="skeleton skeleton-line short" />
+              </div>
+            )}
+            {lookup.state === 'ok' && (
+              <div className="track-result">
+                <span className="sample-badge">{tk.liveTag}</span>
+                <strong>{tk.resultLabel}: {tl.steps[lookup.step][0]}</strong>
+              </div>
+            )}
+            {lookup.state === 'error' && <p className="track-error" role="alert">{errorText}</p>}
           </div>
+
+          <a href={codeHref} className="btn btn-green btn-lg track-wa">
+            <Icon name="whatsapp" size={20} />
+            <span>{tl.codeBtn}</span>
+          </a>
         </div>
       </div>
     </section>

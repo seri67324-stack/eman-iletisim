@@ -64,3 +64,9 @@ Tüm değerler `src/lib/site.js` içindedir:
 Fotoğrafları `public/gallery/` içine `<kategori>-<isim>-before.webp` ve `<kategori>-<isim>-after.webp` adıyla koyun
 (kategori: `screen`, `battery`, `cleaning`, `data`). Çift tamamlanmadan görsel çıkmaz. Klasör boşsa "örnek çizim"
 yer tutucuları gösterilir. Görseller `next/image` ile WebP/AVIF'e çevrilir ve lazy-load edilir.
+
+## Servis takibi (Adım 4)
+
+`/api/track?code=EMN-1042` sunucudan sorgular (IP başına dakikada 8 istek). Uç nokta `TRACK_API_URL` ile verilir;
+`src/lib/trackAdapter.js` içindeki `adaptResponse` ve `STATUS_KEYWORDS` TODO'ları qrcodesy.site'ın gerçek yanıtına göre
+doldurulmalıdır. Yapılandırılana kadar arayüz "çevrimiçi sorgu kullanılamıyor" der ve WhatsApp'a yönlendirir.

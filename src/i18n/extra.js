@@ -45,6 +45,17 @@ export const extraTr = {
     sameDayLabel: 'işlem aynı gün',
   },
 
+  tracking: {
+    lookupBtn: 'Sorgula',
+    loading: 'Sorgulanıyor…',
+    invalid: 'Geçerli bir takip kodu girin (harf, rakam ve tire).',
+    notFound: 'Bu kodla kayıt bulunamadı. Kodu kontrol edin veya WhatsApp ile sorun.',
+    rateLimited: 'Çok fazla deneme yaptınız. Lütfen bir dakika sonra tekrar deneyin.',
+    unavailable: 'Çevrimiçi sorgu şu an kullanılamıyor. Durumu WhatsApp ile öğrenebilirsiniz.',
+    error: 'Sorgu sırasında bir hata oluştu. Lütfen tekrar deneyin.',
+    resultLabel: 'Cihazınızın durumu',
+    liveTag: 'Gerçek durum',
+  },
   timeline: {
     badge: 'Canlı Süreç',
     title: 'Cihazınız servisteyken neler olur?',
@@ -153,6 +164,17 @@ export const extraAr = {
     sameDayLabel: 'من الأعمال بنفس اليوم',
   },
 
+  tracking: {
+    lookupBtn: 'استعلام',
+    loading: 'جارٍ الاستعلام…',
+    invalid: 'أدخل رقم تتبع صحيحاً (أحرف وأرقام وشرطة).',
+    notFound: 'لم يتم العثور على سجل بهذا الرقم. تحقق من الرقم أو اسأل عبر واتساب.',
+    rateLimited: 'محاولات كثيرة. يرجى المحاولة بعد دقيقة.',
+    unavailable: 'الاستعلام عبر الإنترنت غير متاح حالياً. يمكنك السؤال عن الحالة عبر واتساب.',
+    error: 'حدث خطأ أثناء الاستعلام. يرجى المحاولة مرة أخرى.',
+    resultLabel: 'حالة جهازك',
+    liveTag: 'الحالة الفعلية',
+  },
   timeline: {
     badge: 'مسار مباشر',
     title: 'ماذا يحدث لجهازك أثناء الصيانة؟',
