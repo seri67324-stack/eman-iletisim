@@ -70,3 +70,11 @@ yer tutucuları gösterilir. Görseller `next/image` ile WebP/AVIF'e çevrilir v
 `/api/track?code=EMN-1042` sunucudan sorgular (IP başına dakikada 8 istek). Uç nokta `TRACK_API_URL` ile verilir;
 `src/lib/trackAdapter.js` içindeki `adaptResponse` ve `STATUS_KEYWORDS` TODO'ları qrcodesy.site'ın gerçek yanıtına göre
 doldurulmalıdır. Yapılandırılana kadar arayüz "çevrimiçi sorgu kullanılamıyor" der ve WhatsApp'a yönlendirir.
+
+## SEO ve içerik (Adım 5)
+
+- **Hizmet sayfaları:** `/[locale]/hizmetler/[slug]` (telefon-ekrani, batarya, laptop-bakim, format, veri-kurtarma). Metinler `src/content/services.js`, fiyatlar `src/lib/prices.js` (fiyat hesaplayıcıyla ortak tek kaynak). Her sayfada benzersiz title/description, FAQPage + Service JSON-LD.
+- **Blog:** `/[locale]/blog`. Yazılar `src/content/blog.js` içinde; yeni yazı için `POSTS` listesine kayıt ekleyin (TR + AR).
+- **Sitemap:** `src/app/sitemap.js` hizmet ve blog sayfalarını hreflang ile otomatik üretir.
+- **Open Graph görseli:** `/ar/opengraph-image` ve `/tr/opengraph-image` (next/og, dile göre). Arapça yazı tipi Google Fonts'tan çekilir; çekilemezse Latin yedek metin çıkar.
+- **LocalBusiness JSON-LD:** çalışma saatleri `site.schedule`'dan, `sameAs` sosyal linklerden gelir. `geo` için `.env.local` içine `NEXT_PUBLIC_GEO_LAT` ve `NEXT_PUBLIC_GEO_LNG` yazın (boşsa eklenmez).

@@ -12,7 +12,7 @@ export default function Header({ locale, t }) {
   return (
     <header className="header">
       <div className="container header-inner">
-        <a href="#top" className="brand" aria-label={site.name}>
+        <a href={`/${locale}`} className="brand" aria-label={site.name}>
           <LogoMark width={56} />
           <span className="brand-text">
             <strong>{site.name}</strong>
@@ -22,7 +22,7 @@ export default function Header({ locale, t }) {
 
         <nav className="nav desktop-nav" aria-label="Main">
           {t.nav.map(([label, href]) => (
-            <a key={label} href={href}>
+            <a key={label} href={href.startsWith('#') ? `/${locale}${href}` : href}>
               {label}
             </a>
           ))}
@@ -50,7 +50,7 @@ export default function Header({ locale, t }) {
         <div className="mobile-drawer">
           <div className="container mobile-drawer-inner">
             {t.nav.map(([label, href]) => (
-              <a key={label} href={href} onClick={() => setOpen(false)}>
+              <a key={label} href={href.startsWith('#') ? `/${locale}${href}` : href} onClick={() => setOpen(false)}>
                 {label}
               </a>
             ))}

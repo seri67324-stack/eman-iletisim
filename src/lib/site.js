@@ -53,6 +53,12 @@ export const site = {
   googlePlaceId: process.env.NEXT_PUBLIC_GOOGLE_PLACE_ID || '', // Place ID (yorum bağlantısı yedeği)
   mapsEmbedUrl: process.env.NEXT_PUBLIC_MAPS_EMBED_URL || '', // Google Haritalar > Paylaş > Harita yerleştir > src="..." içeriği
 
+  // Konum koordinatları (LocalBusiness JSON-LD için). Boşsa "geo" eklenmez; uydurma değer yazılmaz.
+  // Google Haritalar'da konuma uzun basıp koordinatı kopyalayın: örn. 37.06, 37.38
+  geo: process.env.NEXT_PUBLIC_GEO_LAT && process.env.NEXT_PUBLIC_GEO_LNG
+    ? { lat: Number(process.env.NEXT_PUBLIC_GEO_LAT), lng: Number(process.env.NEXT_PUBLIC_GEO_LNG) }
+    : null,
+
   // Sosyal medya (boş bırakılan ikon gizlenir)
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM || '',
   tiktok: process.env.NEXT_PUBLIC_TIKTOK || '',
@@ -111,3 +117,14 @@ export const scoreText = (locale) => {
   const v = site.reviews.score.toFixed(1);
   return locale === 'tr' ? `${v.replace('.', ',')} / 5,0` : `${v} / 5.0`;
 };
+
+// schedule → schema.org openingHoursSpecification
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+export const openingHoursSpec = () =>
+  Object.entries(site.schedule).map(([d, [open, close]]) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: DAYS[Number(d)],
+    opens: hhmm(open),
+    closes: hhmm(close),
+  }));

@@ -6,7 +6,8 @@ import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import ScrollUi from '@/components/ScrollUi';
 import { getDictionary, isLocale } from '@/i18n';
-import { site } from '@/lib/site';
+import { site, openingHoursSpec, socialLinks } from '@/lib/site';
+import { pageMeta, jsonLdString } from '@/lib/seo';
 
 const cairo = Cairo({ subsets: ['arabic', 'latin'], variable: '--font-ar', display: 'swap' });
 const poppins = Poppins({
@@ -26,13 +27,7 @@ export async function generateMetadata({ params }) {
   const t = getDictionary(locale);
   return {
     metadataBase: new URL(site.url),
-    title: t.meta.title,
-    description: t.meta.description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: { ar: '/ar', tr: '/tr', 'x-default': '/ar' },
-    },
-    openGraph: { title: t.meta.title, description: t.meta.description, locale },
+    ...pageMeta({ locale, title: t.meta.title, description: t.meta.description }),
   };
 }
 
@@ -50,6 +45,9 @@ export default async function LocaleLayout({ children, params }) {
     url: `${site.url}/${locale}`,
     areaServed: ['Gaziantep', 'Düztepe Mahallesi'],
     description: t.meta.description,
+    openingHoursSpecification: openingHoursSpec(),
+    ...(site.geo ? { geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
+    ...(socialLinks().length ? { sameAs: socialLinks().map((l) => l.url) } : {}),
     ...(site.email ? { email: site.email } : {}),
     ...(site.address
       ? {
@@ -66,7 +64,7 @@ export default async function LocaleLayout({ children, params }) {
   return (
     <html lang={locale} dir={t.dir} className={`${cairo.variable} ${poppins.variable}`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
         <noscript>
           <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
         </noscript>

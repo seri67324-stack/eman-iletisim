@@ -1,7 +1,13 @@
 import { site } from '@/lib/site';
+import { SERVICE_SLUGS } from '@/content/services';
+import { POSTS } from '@/content/blog';
 
-// Yeni sayfa eklendikçe bu listeye yolunu ekleyin (ör: '/services').
-const paths = [''];
+const paths = [
+  '',
+  '/blog',
+  ...SERVICE_SLUGS.map((s) => `/hizmetler/${s}`),
+  ...POSTS.map((p) => `/blog/${p.slug}`),
+];
 
 export default function sitemap() {
   return paths.flatMap((p) =>

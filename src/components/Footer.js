@@ -20,10 +20,13 @@ export default function Footer({ t, locale }) {
           <strong>{t.quickLinksTitle}</strong>
           <div className="footer-links">
             {t.nav.map(([label, href]) => (
-              <a key={label} href={href} className="footer-link">
+              <a key={label} href={href.startsWith('#') ? `/${locale}${href}` : href} className="footer-link">
                 {label}
               </a>
             ))}
+            <a href={`/${locale}/blog`} className="footer-link">
+              {t.pages.blogNav}
+            </a>
           </div>
         </div>
 

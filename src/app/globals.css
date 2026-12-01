@@ -2309,3 +2309,36 @@ html[dir='rtl'] .stepper-line span {
   .skeleton, .track-result, .track-error { animation: none; }
   .stepper-line span { transition: none; }
 }
+
+/* ── Hizmet sayfaları, blog, breadcrumb ── */
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 18px; font-size: 14px; color: var(--text-soft); }
+.breadcrumb a { color: var(--teal-dark); }
+.svc-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-block: 20px; }
+.svc-grid .panel-card h2, .svc-faq h2 { margin-top: 0; }
+.svc-grid h3 { margin-bottom: 4px; }
+.check-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.check-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.6; }
+.check-list svg { flex: none; margin-top: 5px; }
+.price-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.price-list li { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.price-list span { color: var(--text-soft); font-size: 14px; }
+.svc-faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+.svc-faq summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.svc-faq details p { margin: 8px 0 0; line-height: 1.7; color: var(--text-soft); }
+.svc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.chip-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--navy); background: var(--surface); border: 1px solid var(--line); }
+.chip-link:hover { border-color: var(--teal); color: var(--teal-dark); }
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.blog-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm); min-width: 0; }
+.blog-card h2 { margin: 0; font-size: 20px; line-height: 1.4; }
+.blog-card p { margin: 0; color: var(--text-soft); line-height: 1.7; }
+.blog-card time, .post-head time { font-size: 13px; color: var(--text-soft); }
+.post { max-width: 760px; }
+.post-head h1 { margin: 6px 0 10px; }
+.prose { font-size: 17px; line-height: 1.9; }
+.prose h2 { margin: 28px 0 8px; font-size: 22px; }
+.prose p { margin: 0 0 14px; }
+.prose ul { margin: 0 0 14px; padding-inline-start: 22px; display: grid; gap: 6px; }
+.post-cta { margin-block: 28px; display: grid; gap: 14px; }
+.post-cta h2 { margin: 0; }

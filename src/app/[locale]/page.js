@@ -12,12 +12,15 @@ import OpenStatus from '@/components/OpenStatus';
 import InsightCharts from '@/components/InsightCharts';
 import BookingForm from '@/components/BookingForm';
 import FaqSection from '@/components/FaqSection';
+import Link from 'next/link';
+import { SERVICES, SERVICE_SLUGS } from '@/content/services';
 import { getDictionary } from '@/i18n';
 import Gallery from '@/components/Gallery';
 import SocialLinks from '@/components/SocialLinks';
 import { site, waLink, statText, scoreText, googleReviewLink } from '@/lib/site';
 
 const SERVICE_ICONS = ['smartphone', 'laptop', 'download', 'database'];
+const CARD_SLUGS = ['telefon-ekrani', 'laptop-bakim', 'format', 'veri-kurtarma'];
 const WHY_ICONS = ['shield', 'clock', 'tag', 'headphones'];
 
 export default async function Home({ params }) {
@@ -114,6 +117,9 @@ export default async function Home({ params }) {
               <a href="#estimator" className="more">
                 {t.more}
               </a>
+              <Link href={`/${locale}/hizmetler/${CARD_SLUGS[i]}`} className="more">
+                {t.pages.details}
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -158,6 +164,16 @@ export default async function Home({ params }) {
             </div>
           ))}
         </div>
+        <nav className="svc-chips" aria-label={t.pages.allServices}>
+          {SERVICE_SLUGS.map((slug) => (
+            <Link key={slug} href={`/${locale}/hizmetler/${slug}`} className="chip-link">
+              {SERVICES[slug][locale].name}
+            </Link>
+          ))}
+          <Link href={`/${locale}/blog`} className="chip-link">
+            {t.pages.blogNav}
+          </Link>
+        </nav>
         {site.stats.isSample && (
           <p className="sample-note center">
             <span className="sample-badge">{t.sampleBadge}</span> {t.sampleNote}
