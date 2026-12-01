@@ -13,7 +13,8 @@ import InsightCharts from '@/components/InsightCharts';
 import BookingForm from '@/components/BookingForm';
 import FaqSection from '@/components/FaqSection';
 import { getDictionary } from '@/i18n';
-import { site, waLink } from '@/lib/site';
+import SocialLinks from '@/components/SocialLinks';
+import { site, waLink, statText, scoreText, googleReviewLink } from '@/lib/site';
 
 const SERVICE_ICONS = ['smartphone', 'laptop', 'download', 'database'];
 const WHY_ICONS = ['shield', 'clock', 'tag', 'headphones'];
@@ -25,11 +26,12 @@ export default async function Home({ params }) {
   const wa = waLink(t.waMessage);
 
   const statsData = [
-    [site.stats.customers, t.statsLabels[0], 'teal'],
-    [site.stats.repairs, t.statsLabels[1], 'purple'],
-    [t.statsValuesExtra[0], t.statsLabels[2], 'navy'],
+    [statText('customers', locale), t.statsLabels[0], 'teal'],
+    [statText('repairs', locale), t.statsLabels[1], 'purple'],
+    [statText('satisfaction', locale), t.statsLabels[2], 'navy'],
   ];
 
+  const reviewUrl = googleReviewLink();
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     'Düztepe Mahallesi Gaziantep'
   )}`;
@@ -155,6 +157,11 @@ export default async function Home({ params }) {
             </div>
           ))}
         </div>
+        {site.stats.isSample && (
+          <p className="sample-note center">
+            <span className="sample-badge">{t.sampleBadge}</span> {t.sampleNote}
+          </p>
+        )}
       </section>
 
       <InsightCharts t={t} />
@@ -174,7 +181,7 @@ export default async function Home({ params }) {
               <p>{t.locationSub}</p>
             </div>
             <div className="score-card" dir="ltr">
-              <strong>{t.reviewsSummaryScore}</strong>
+              <strong>{scoreText(locale)}</strong>
               <span>★★★★★</span>
               <small>{t.reviewsSummarySub}</small>
             </div>
@@ -198,7 +205,34 @@ export default async function Home({ params }) {
             </a>
           </div>
 
-          <p className="reviews-sync-note">{t.reviewsNote}</p>
+          {site.mapsEmbedUrl && (
+            <div className="map-embed">
+              <iframe
+                src={site.mapsEmbedUrl}
+                title={t.mapTitle}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          )}
+
+          <div className="reviews-actions">
+            {reviewUrl && (
+              <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="btn btn-teal">
+                <Icon name="star" size={18} />
+                {t.reviewBtn}
+              </a>
+            )}
+            <SocialLinks t={t} />
+          </div>
+
+          {site.reviews.isSample && (
+            <p className="sample-note">
+              <span className="sample-badge">{t.sampleBadge}</span> {t.sampleNote}
+            </p>
+          )}
+          {!reviewUrl && <p className="reviews-sync-note">{t.reviewsNote}</p>}
 
           <div className="testimonials-grid">
             {t.testimonials.map((item) => (

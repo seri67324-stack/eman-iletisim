@@ -47,3 +47,14 @@ npm run build && npm start   # canlı sürüm
 - Grafik değerleri, istatistikler (`1.450+`, `2.380+`), yorumlar ve fiyat aralıkları **örnek/yaklaşık** verilerdir; gerçek rakamlarla değiştirin.
 - Fiyatlar `PriceEstimator.js` ve `TradeInEstimator.js` içindedir.
 - Yayın (Vercel): GitHub'a yükle → New Project → `NEXT_PUBLIC_SITE_URL` ekle → Deploy.
+
+## Gerçek veri alanları (Adım 1)
+
+Tüm değerler `src/lib/site.js` içindedir:
+
+- `stats`, `charts`, `reviews`: sayılar ve puan. `isSample: true` iken sitede **"Örnek"** etiketi çıkar; gerçek veriyi yazınca `false` yapın.
+- `googleReviewUrl` / `googlePlaceId`: doluysa "Google'da yorum bırak" butonu görünür (Place ID verilirse bağlantı otomatik üretilir).
+- `mapsEmbedUrl`: Google Haritalar → Paylaş → Harita yerleştir → `src="..."` içindeki adres.
+- `instagram`, `tiktok`, `facebook`: boş olan ikon gizlenir (footer + konum bölümü).
+- Aynı alanlar `.env.local` içindeki `NEXT_PUBLIC_*` değişkenleriyle de verilebilir (`.env.example`).
+- Yorum metinleri: `src/i18n/tr.js` ve `ar.js` > `testimonials`.

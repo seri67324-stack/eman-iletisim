@@ -1,5 +1,6 @@
 import { site } from '@/lib/site';
 import QuickContactForm from './QuickContactForm';
+import SocialLinks from './SocialLinks';
 
 export default function Footer({ t, locale }) {
   return (
@@ -35,6 +36,7 @@ export default function Footer({ t, locale }) {
           </a>
           <span className="footer-text">{(locale === 'ar' ? site.addressAr : site.address) || t.addrSoon}</span>
           <span className="footer-text">{site.email || t.emailPlaceholder}</span>
+          <SocialLinks t={t} />
           <QuickContactForm t={t} locale={locale} />
         </div>
       </div>

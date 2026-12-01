@@ -1,6 +1,7 @@
 'use client';
 
 import useInView from './useInView';
+import { site } from '@/lib/site';
 
 function Ring({ value, label, title, tone }) {
   const R = 52;
@@ -34,7 +35,8 @@ function Ring({ value, label, title, tone }) {
 export default function InsightCharts({ t }) {
   const ins = t.insights;
   const [ref, seen] = useInView(0.25);
-  const max = Math.max(...ins.bars.map((b) => b[1]));
+  const minutesOf = (key) => site.charts.minutes[key] ?? 0;
+  const max = Math.max(1, ...ins.bars.map((b) => minutesOf(b[1])));
 
   return (
     <section id="insights" className="container section">
@@ -43,13 +45,20 @@ export default function InsightCharts({ t }) {
           <span className="pill-tag">{ins.badge}</span>
           <h2>{ins.title}</h2>
           <p className="panel-sub">{ins.subtitle}</p>
+          {(site.charts.isSample || site.stats.isSample) && (
+            <p className="sample-note">
+              <span className="sample-badge">{t.sampleBadge}</span> {t.sampleNote}
+            </p>
+          )}
         </div>
 
         <div className="insights-grid">
           <div className="chart-card bars-card" ref={ref}>
             <h3>{ins.barsTitle}</h3>
             <ul className="bars">
-              {ins.bars.map(([name, minutes], i) => (
+              {ins.bars.map(([name, key], i) => {
+                const minutes = minutesOf(key);
+                return (
                 <li key={name}>
                   <span className="bar-name">{name}</span>
                   <span className="bar-track">
@@ -65,12 +74,13 @@ export default function InsightCharts({ t }) {
                     {minutes} {ins.barsUnit}
                   </span>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
 
-          <Ring value={ins.ringValue} label={ins.ringLabel} title={ins.ringTitle} tone="teal" />
-          <Ring value={ins.sameDayValue} label={ins.sameDayLabel} title={ins.sameDayTitle} tone="purple" />
+          <Ring value={site.stats.satisfaction} label={ins.ringLabel} title={ins.ringTitle} tone="teal" />
+          <Ring value={site.charts.sameDay} label={ins.sameDayLabel} title={ins.sameDayTitle} tone="purple" />
         </div>
       </div>
     </section>
