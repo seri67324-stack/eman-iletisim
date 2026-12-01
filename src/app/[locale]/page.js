@@ -13,6 +13,7 @@ import InsightCharts from '@/components/InsightCharts';
 import BookingForm from '@/components/BookingForm';
 import FaqSection from '@/components/FaqSection';
 import { getDictionary } from '@/i18n';
+import Gallery from '@/components/Gallery';
 import SocialLinks from '@/components/SocialLinks';
 import { site, waLink, statText, scoreText, googleReviewLink } from '@/lib/site';
 
@@ -165,6 +166,8 @@ export default async function Home({ params }) {
       </section>
 
       <InsightCharts t={t} />
+
+      <Gallery t={t} />
 
       <ProductCatalog t={t} locale={locale} />
 

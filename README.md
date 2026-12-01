@@ -58,3 +58,9 @@ Tüm değerler `src/lib/site.js` içindedir:
 - `instagram`, `tiktok`, `facebook`: boş olan ikon gizlenir (footer + konum bölümü).
 - Aynı alanlar `.env.local` içindeki `NEXT_PUBLIC_*` değişkenleriyle de verilebilir (`.env.example`).
 - Yorum metinleri: `src/i18n/tr.js` ve `ar.js` > `testimonials`.
+
+## Önce/Sonra galerisi (Adım 3)
+
+Fotoğrafları `public/gallery/` içine `<kategori>-<isim>-before.webp` ve `<kategori>-<isim>-after.webp` adıyla koyun
+(kategori: `screen`, `battery`, `cleaning`, `data`). Çift tamamlanmadan görsel çıkmaz. Klasör boşsa "örnek çizim"
+yer tutucuları gösterilir. Görseller `next/image` ile WebP/AVIF'e çevrilir ve lazy-load edilir.
