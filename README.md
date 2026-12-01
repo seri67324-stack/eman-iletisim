@@ -1,21 +1,49 @@
 # Eman İletişim | أمان للاتصالات
 
-Çok dilli (**Arapça RTL** varsayılan, **Türkçe LTR**), mobil öncelikli Next.js 14 (App Router) web uygulaması.
-
-## Eklenen Özellikler ve Grafik İyileştirmeleri
-
-- **Yer Tutucu Alanların Doldurulması:** Ürün kartları, istatistik sayaçları, iletişim bilgileri ve müşteri geri bildirimleri gerçekçi içeriklerle güncellendi (`src/lib/site.js`, `src/i18n/tr.js`, `src/i18n/ar.js`).
-- **Mobil Menü & RTL/LTR Hizalama:** Masaüstünde tek satır navigasyon (`nowrap`), mobilde ise açılır menü (`Header.js`) eklenerek Arapça/Türkçe geçişlerde menü taşması ve satır kayması giderildi; yapışkan (sticky) cam efektli üst bar ve yumuşak kaydırma (`scroll-behavior: smooth`) eklendi.
-- **İnteraktif Tahmini Fiyat Hesaplayıcı (`#estimator`):** Cihaz türü (Telefon, Laptop, Tablet), işlem/arıza türü ve parça sınıfına göre tahmini fiyat aralığı ve işlem süresini hesaplar; seçilen özeti doğrudan WhatsApp mesajına aktarır.
-- **İnteraktif Arıza & Servis Takip (`#tracker`):** Servis kodu ile sorgulama ve hızlı deneme kodları (`EMN-1042`, `EMN-1089`, `EMN-1105`) sunar.
-- **Filtrelenebilir Ürün Kataloğu (`#products`):** Tümü, Telefon, Laptop ve Aksesuar filtreleri ile her ürüne özel WhatsApp sorgu bağlantısı içerir.
-- **Sıkça Sorulan Sorular (`#faq`) ve Alt Bilgi Hızlı Talep Formu (`#contact`):** Açılır-kapanır SSS akordeonu ve ad + cihaz/arıza notunu tek tıkla WhatsApp'a aktaran hızlı talep formu eklendi.
+Çok dilli (Arapça RTL varsayılan, Türkçe LTR), mobil öncelikli Next.js 14 (App Router) web sitesi.
 
 ## Çalıştırma
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev
-npm run build && npm start
+cp .env.example .env.local   # alan adı ve (isteğe bağlı) Resend e-posta ayarları
+npm run dev                  # http://localhost:3000
+npm run build && npm start   # canlı sürüm
 ```
+
+## Bu sürümde neler var?
+
+**Animasyon & grafik**
+- Kaydırınca beliren bölümler (`Reveal`), üstte sayfa ilerleme çubuğu, "yukarı çık" butonu, nabız atan WhatsApp butonu
+- Hero: kayan renk lekeleri, dönen yörünge halkaları, yüzen hizmet etiketleri
+- Sayaçlar görünür olunca 0'dan sayar (`CountUp`)
+- **Rakamlarla Servis** bölümü: animasyonlu çubuk grafik (işlem süreleri) + iki halka grafik (memnuniyet, aynı gün teslim) — değerler `src/i18n/extra.js` içinde
+- Fiyat hesaplayıcıda sonuç geçiş animasyonu ve maliyet seviye çubuğu
+- `prefers-reduced-motion` açık olan kullanıcılarda animasyonlar kapanır
+
+**Yeni özellikler**
+- **Açık / kapalı rozeti:** İstanbul saatine göre canlı (`site.schedule`)
+- **Randevu:** 14 günlük tarih + uygun saat seçici, WhatsApp mesajı ve **takvime ekle (.ics)**
+- **Servis süreci (stepper):** 5 adımlı otomatik ilerleyen animasyon + takip koduyla WhatsApp'tan durum sorma
+- **Etkileşimli teslim kontrol listesi:** işaretlenir, ilerleme halkası gösterir, tarayıcıda hatırlanır
+- Konum bölümünde çalışma saatleri; Arapça saat/adres desteği
+
+**Korunanlar:** fiyat hesaplayıcı, takas değerlendirme, acil durum rehberi, ürün kataloğu, SSS, yorumlar, iletişim formu (`/api/contact`, Resend opsiyonel), SEO/JSON-LD, sitemap.
+
+## Nerede ne var?
+
+| Ne değiştirmek istiyorsunuz? | Dosya |
+|---|---|
+| Telefon, e-posta, adres, **çalışma saatleri** (`schedule`) | `src/lib/site.js` |
+| Ana metinler (Arapça / Türkçe) | `src/i18n/ar.js`, `src/i18n/tr.js` |
+| Yeni özelliklerin metinleri, grafik değerleri | `src/i18n/extra.js` |
+| Renkler, animasyonlar, stil | `src/app/globals.css` |
+| Ana sayfa bölümleri ve sırası | `src/app/[locale]/page.js` |
+| Bileşenler | `src/components/` |
+| SEO (başlık, hreflang, LocalBusiness) | `src/app/[locale]/layout.js` |
+
+## Notlar
+
+- Grafik değerleri, istatistikler (`1.450+`, `2.380+`), yorumlar ve fiyat aralıkları **örnek/yaklaşık** verilerdir; gerçek rakamlarla değiştirin.
+- Fiyatlar `PriceEstimator.js` ve `TradeInEstimator.js` içindedir.
+- Yayın (Vercel): GitHub'a yükle → New Project → `NEXT_PUBLIC_SITE_URL` ekle → Deploy.

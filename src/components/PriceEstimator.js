@@ -25,6 +25,13 @@ const PRICE_MATRIX = {
   },
 };
 
+// "1.800 – 3.500 TL" → ortalama (1800+3500)/2
+const avgOf = (range) => {
+  const nums = range.match(/\d[\d.]*/g)?.map((n) => Number(n.replace(/\./g, ''))) || [0];
+  return nums.reduce((a, b) => a + b, 0) / nums.length;
+};
+const MAX_AVG = avgOf('3.500 – 7.500 TL') > avgOf('4.200 – 8.500 TL') ? avgOf('3.500 – 7.500 TL') : avgOf('4.200 – 8.500 TL');
+
 export default function PriceEstimator({ t, locale }) {
   const [device, setDevice] = useState('phone');
   const [issue, setIssue] = useState('screen');
@@ -107,9 +114,17 @@ export default function PriceEstimator({ t, locale }) {
           </div>
           <div className="result-box">
             <span className="result-caption">{est.resultEstimateLabel}</span>
-            <strong className="result-price" dir="ltr">
+            <strong className="result-price pop" dir="ltr" key={priceRange}>
               {priceRange}
             </strong>
+            <div className="meter" aria-hidden="true">
+              <span className="meter-fill" style={{ width: `${Math.max(8, Math.min(100, (avgOf(priceRange) / MAX_AVG) * 100))}%` }} />
+            </div>
+            <div className="meter-legend">
+              <span>{t.estimatorUi.low}</span>
+              <span>{t.estimatorUi.level}</span>
+              <span>{t.estimatorUi.high}</span>
+            </div>
             <span className="result-time">
               <Icon name="clock" size={16} />
               {est.resultTimeLabel}: <strong>{duration}</strong>

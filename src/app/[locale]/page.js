@@ -2,9 +2,15 @@ import Icon from '@/components/Icon';
 import LogoMark from '@/components/Logo';
 import PriceEstimator from '@/components/PriceEstimator';
 import RepairTracker from '@/components/RepairTracker';
+import DropoffChecklist from '@/components/DropoffChecklist';
 import TradeInEstimator from '@/components/TradeInEstimator';
 import ProductCatalog from '@/components/ProductCatalog';
 import EmergencyGuide from '@/components/EmergencyGuide';
+import Reveal from '@/components/Reveal';
+import CountUp from '@/components/CountUp';
+import OpenStatus from '@/components/OpenStatus';
+import InsightCharts from '@/components/InsightCharts';
+import BookingForm from '@/components/BookingForm';
 import FaqSection from '@/components/FaqSection';
 import { getDictionary } from '@/i18n';
 import { site, waLink } from '@/lib/site';
@@ -31,8 +37,11 @@ export default async function Home({ params }) {
   return (
     <>
       <section className="hero">
+        <span className="blob blob-1" aria-hidden="true" />
+        <span className="blob blob-2" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-text rise">
+            <OpenStatus t={t} />
             <span className="tag">{t.heroTag}</span>
             <h1>{t.heroTitle}</h1>
             <p>{t.heroSub}</p>
@@ -60,6 +69,14 @@ export default async function Home({ params }) {
 
           <div className="hero-visual">
             <div className="hero-card floaty">
+              <span className="orbit orbit-1" aria-hidden="true" />
+              <span className="orbit orbit-2" aria-hidden="true" />
+              {t.floatChips.map((label, i) => (
+                <span key={label} className={`orbit-chip chip-${i + 1}`} aria-hidden="true">
+                  <Icon name={['smartphone', 'tag', 'laptop', 'database'][i]} size={15} />
+                  {label}
+                </span>
+              ))}
               <LogoMark width={295} />
               <a
                 href={site.trackingPortalUrl}
@@ -82,7 +99,7 @@ export default async function Home({ params }) {
         </div>
         <div className="grid">
           {t.services.map(([title, text, sla], i) => (
-            <div key={title} className="card service-card">
+            <Reveal key={title} delay={i * 90} className="card service-card">
               <div className="service-top">
                 <span className="icon-box">
                   <Icon name={SERVICE_ICONS[i]} size={28} stroke="#fff" />
@@ -94,27 +111,34 @@ export default async function Home({ params }) {
               <a href="#estimator" className="more">
                 {t.more}
               </a>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <PriceEstimator t={t} locale={locale} />
+      <Reveal>
+        <PriceEstimator t={t} locale={locale} />
+      </Reveal>
       <RepairTracker t={t} locale={locale} />
-      <TradeInEstimator t={t} locale={locale} />
+      <Reveal>
+        <DropoffChecklist t={t} />
+      </Reveal>
+      <Reveal>
+        <TradeInEstimator t={t} locale={locale} />
+      </Reveal>
 
       <section className="container section">
         <div className="why">
           <h2>{t.whyTitle}</h2>
           <div className="grid">
             {t.why.map(([title, text], i) => (
-              <div key={title} className="why-item">
+              <Reveal key={title} delay={i * 100} className="why-item">
                 <span className="icon-box-dark">
                   <Icon name={WHY_ICONS[i]} size={24} stroke="#7FE0EB" />
                 </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -125,7 +149,7 @@ export default async function Home({ params }) {
           {statsData.map(([num, label, colorClass]) => (
             <div key={label} className="stat">
               <div className={`stat-num ${colorClass}`} dir="ltr">
-                {num}
+                <CountUp text={num} />
               </div>
               <div>{label}</div>
             </div>
@@ -133,8 +157,14 @@ export default async function Home({ params }) {
         </div>
       </section>
 
+      <InsightCharts t={t} />
+
       <ProductCatalog t={t} locale={locale} />
-      <EmergencyGuide t={t} locale={locale} />
+
+      <BookingForm t={t} locale={locale} />
+      <Reveal>
+        <EmergencyGuide t={t} locale={locale} />
+      </Reveal>
 
       <section id="location" className="container section-tight">
         <div className="reviews">
@@ -154,6 +184,9 @@ export default async function Home({ params }) {
             <div>
               <h3>{t.mapTitle}</h3>
               <p>{t.mapDesc}</p>
+              <p className="hours-line">
+                {t.hoursTitle}: {locale === 'ar' ? site.hoursAr : site.hours}
+              </p>
             </div>
             <a
               href={mapsUrl}
@@ -181,7 +214,9 @@ export default async function Home({ params }) {
         </div>
       </section>
 
-      <FaqSection t={t} />
+      <Reveal>
+        <FaqSection t={t} />
+      </Reveal>
 
       <section className="container section-end">
         <div className="cta">

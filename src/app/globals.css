@@ -1443,3 +1443,736 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Animasyonlar & yeni özellikler ===== */
+
+/* Kaydırınca belirme */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.card.reveal.in:hover {
+  transform: translateY(-4px);
+}
+
+/* Sayfa ilerleme çubuğu & yukarı çık */
+.scroll-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+}
+.scroll-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--purple), var(--pink));
+  transform-origin: left;
+}
+html[dir='rtl'] .scroll-bar span {
+  transform-origin: right;
+}
+.to-top {
+  position: fixed;
+  bottom: 92px;
+  inset-inline-end: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--navy);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 45;
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.to-top.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* WhatsApp butonuna nabız */
+.wa-fab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  animation: ping 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Açık / kapalı rozeti */
+.open-status {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-soft);
+}
+.open-status.placeholder {
+  min-width: 190px;
+  height: 31px;
+  opacity: 0;
+}
+.open-status strong {
+  color: var(--navy);
+}
+.pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c0392b;
+  position: relative;
+}
+.is-open .pulse-dot {
+  background: #1fae5c;
+}
+.is-open .pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #1fae5c;
+  animation: ping 1.8s ease-out infinite;
+}
+.is-open strong {
+  color: var(--green-dark);
+}
+
+/* Hero: bulanık renk lekeleri + yörünge çipleri */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.blob-1 {
+  width: 340px;
+  height: 340px;
+  background: var(--teal);
+  top: -110px;
+  inset-inline-start: -80px;
+}
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--pink);
+  bottom: -120px;
+  inset-inline-end: -60px;
+  animation-delay: -5s;
+}
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, 30px) scale(1.15); }
+}
+.orbit {
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(43, 181, 196, 0.45);
+  animation: spin 36s linear infinite;
+  pointer-events: none;
+}
+.orbit-2 {
+  inset: -62px;
+  border-color: rgba(155, 63, 150, 0.3);
+  animation-duration: 54s;
+  animation-direction: reverse;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.orbit-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  animation: floaty 4s ease-in-out infinite;
+}
+.orbit-chip svg {
+  color: var(--purple);
+}
+.chip-1 { top: 8%; inset-inline-start: -8%; }
+.chip-2 { top: 18%; inset-inline-end: -10%; animation-delay: -1s; }
+.chip-3 { bottom: 20%; inset-inline-start: -10%; animation-delay: -2s; }
+.chip-4 { bottom: 8%; inset-inline-end: -6%; animation-delay: -3s; }
+
+/* Animasyonlu grafikler */
+.insights-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.insights-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 18px;
+}
+.chart-card {
+  background: #f9fafe;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chart-card h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+.bars {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  flex: 1;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 104px 1fr 62px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e8ecf7;
+  overflow: hidden;
+}
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--purple));
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bar-val {
+  text-align: end;
+  color: var(--navy);
+  font-weight: 800;
+}
+.ring-card {
+  align-items: center;
+  text-align: center;
+}
+.ring-wrap {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+.ring {
+  width: 100%;
+  height: 100%;
+}
+.ring-bg,
+.mini-ring .ring-bg {
+  fill: none;
+  stroke: #e4e8f5;
+  stroke-width: 11;
+}
+.ring-fg {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ring.teal .ring-fg { stroke: var(--teal-dark); }
+.ring.purple .ring-fg { stroke: var(--purple); }
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--navy);
+}
+.ring-card p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+/* Fiyat hesaplayıcı: sayı geçişi + seviye çubuğu */
+.pop {
+  animation: pop 0.45s cubic-bezier(0.2, 1.2, 0.3, 1);
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.meter {
+  height: 8px;
+  border-radius: 999px;
+  background: #e8ecf7;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--pink));
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.meter-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+/* Servis adımları (stepper) */
+.timeline-card {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.timeline-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  position: relative;
+}
+.stepper-line {
+  position: absolute;
+  top: 21px;
+  inset-inline: 10%;
+  height: 4px;
+  border-radius: 4px;
+  background: #e4e8f5;
+  z-index: 0;
+}
+.stepper-line span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--purple));
+  transition: width 0.7s ease;
+}
+html[dir='rtl'] .stepper-line span {
+  margin-inline-start: 0;
+}
+.step {
+  position: relative;
+  z-index: 1;
+}
+.step button {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 0 4px;
+}
+.step-dot {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #d5dbe8;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--text-soft);
+  transition: all 0.4s ease;
+}
+.step.done .step-dot {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+.step.current .step-dot {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px rgba(27, 42, 92, 0.12);
+}
+.step strong {
+  font-size: 14px;
+}
+.step small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-soft);
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+.step.current small,
+.step.done small {
+  opacity: 1;
+}
+.code-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.code-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Randevu */
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 28px;
+}
+.booking-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.day-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+}
+.day-chip {
+  flex: 0 0 56px;
+  scroll-snap-align: start;
+  padding: 8px 0;
+  border-radius: 14px;
+  border: 1px solid #d5dbe8;
+  background: #f8f9fd;
+  color: var(--navy);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: all 0.18s ease;
+}
+.day-chip small {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.day-chip strong {
+  font-size: 18px;
+}
+.day-chip:hover {
+  border-color: var(--teal-dark);
+}
+.day-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.booking-summary {
+  background: linear-gradient(160deg, #f2fbfc 0%, #faf1f8 100%);
+  border: 1px solid #e1e5f3;
+  border-radius: 22px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ticket {
+  background: #fff;
+  border: 1px dashed #b9c2dc;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ticket small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-transform: uppercase;
+}
+.ticket strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.ticket-place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal-dark);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.booking-summary .btn-block {
+  margin-top: 0;
+}
+.btn-outline {
+  background: #fff;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid #cfd6e8;
+}
+
+/* Etkileşimli kontrol listesi */
+.checklist-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.checklist-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.checklist-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+}
+.mini-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--teal-dark);
+}
+.mini-ring .ring-bg,
+.mini-ring .ring-fg {
+  stroke-width: 7;
+}
+.mini-ring .ring-fg {
+  stroke: var(--teal-dark);
+}
+.checklist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+.checklist-card {
+  text-align: start;
+  font: inherit;
+  color: var(--navy);
+  background: #f9fafe;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.checklist-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--teal-dark);
+}
+.checklist-card.on {
+  background: #eaf8f1;
+  border-color: #46b97c;
+}
+.checklist-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.checklist-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.check-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #cfd6e8;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--purple);
+  transition: all 0.3s ease;
+}
+.checklist-card.on .check-circle {
+  background: var(--green);
+  border-color: var(--green);
+  transform: scale(1.1);
+}
+.checklist-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  color: var(--green-dark);
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.checklist-foot.show {
+  max-height: 140px;
+  opacity: 1;
+}
+.hours-line {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .insights-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bars-card {
+    grid-column: 1 / -1;
+  }
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .stepper {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .stepper-line {
+    display: none;
+  }
+  .step button {
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: start;
+    gap: 4px 12px;
+  }
+  .step button small {
+    flex-basis: 100%;
+    padding-inline-start: 58px;
+  }
+  .step-dot {
+    width: 40px;
+    height: 40px;
+  }
+  .orbit,
+  .orbit-chip {
+    display: none;
+  }
+  .to-top {
+    inset-inline-end: 24px;
+  }
+}
+@media (max-width: 520px) {
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+  .bars li {
+    grid-template-columns: 84px 1fr 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .blob,
+  .orbit,
+  .orbit-chip,
+  .wa-fab::after,
+  .pulse-dot::after,
+  .pop {
+    animation: none;
+  }
+  .bar-fill,
+  .ring-fg,
+  .meter-fill,
+  .stepper-line span {
+    transition: none;
+  }
+}
+
+/* Dikey akışta input kutusu esnemesin */
+.control-group .input-wrap,
+.code-row .input-wrap {
+  flex: none;
+}
+.code-form .input-wrap {
+  flex: 1 1 260px;
+}
+.booking-summary {
+  align-self: start;
+}

@@ -17,6 +17,7 @@ const tr = {
     ['Fiyat Hesapla', '#estimator'],
     ['Arıza Takip', '#tracker'],
     ['Ürünler', '#products'],
+    ['Randevu', '#booking'],
     ['Konum & Yorum', '#location'],
     ['İletişim', '#contact'],
   ],

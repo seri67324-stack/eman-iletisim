@@ -4,6 +4,7 @@ import '../globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import ScrollUi from '@/components/ScrollUi';
 import { getDictionary, isLocale } from '@/i18n';
 import { site } from '@/lib/site';
 
@@ -66,6 +67,10 @@ export default async function LocaleLayout({ children, params }) {
     <html lang={locale} dir={t.dir} className={`${cairo.variable} ${poppins.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <noscript>
+          <style>{'.reveal{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
+        <ScrollUi label={t.toTop} />
         <Header locale={locale} t={t} />
         <main id="top">{children}</main>
         <Footer t={t} locale={locale} />

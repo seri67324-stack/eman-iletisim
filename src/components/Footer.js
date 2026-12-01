@@ -11,7 +11,7 @@ export default function Footer({ t, locale }) {
           <p className="footer-text">{t.footAbout}</p>
           <div className="footer-meta-block">
             <strong>{t.hoursTitle}</strong>
-            <span className="footer-text">{site.hours || t.hoursPlaceholder}</span>
+            <span className="footer-text">{(locale === 'ar' ? site.hoursAr : site.hours) || t.hoursPlaceholder}</span>
           </div>
         </div>
 
@@ -33,7 +33,7 @@ export default function Footer({ t, locale }) {
               {site.phoneDisplay}
             </span>
           </a>
-          <span className="footer-text">{site.address || t.addrSoon}</span>
+          <span className="footer-text">{(locale === 'ar' ? site.addressAr : site.address) || t.addrSoon}</span>
           <span className="footer-text">{site.email || t.emailPlaceholder}</span>
           <QuickContactForm t={t} locale={locale} />
         </div>
