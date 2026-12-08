@@ -13,6 +13,7 @@ export default function RepairTracker({ t, locale }) {
   const [paused, setPaused] = useState(false);
   const [code, setCode] = useState('');
   const [lookup, setLookup] = useState({ state: 'idle', error: '', step: null });
+  const [copied, setCopied] = useState(false);
   const abortRef = useRef(null);
   const tk = t.tracking;
   const live = lookup.state === 'ok';
@@ -29,7 +30,14 @@ export default function RepairTracker({ t, locale }) {
     locale === 'ar'
       ? 'مرحباً أمان للاتصالات (غازي عنتاب - دوزتيبه)، أود الاستفسار عن حالة جهازي في نظام التتبع.'
       : 'Merhaba Eman İletişim (Gaziantep / Düztepe), takip sistemindeki cihazımın durumunu sormak istiyorum.';
-  const codeHref = waLink(code.trim() ? fmt(tl.codeMsg, code.trim()) : waMsg);
+  const trimmed = code.trim();
+  const codeHref = waLink(
+    trimmed
+      ? live
+        ? fmt(tk.resultMsg, trimmed, tl.steps[lookup.step][0])
+        : fmt(tl.codeMsg, trimmed)
+      : waMsg
+  );
   const pct = (active / (tl.steps.length - 1)) * 100;
 
   const onCode = (v) => {
@@ -53,6 +61,9 @@ export default function RepairTracker({ t, locale }) {
       const data = await res.json().catch(() => ({}));
       if (data.ok && Number.isInteger(data.step)) {
         const step = Math.min(Math.max(data.step, 0), tl.steps.length - 1);
+        try {
+          localStorage.setItem('eman-track-code', c);
+        } catch {}
         setPaused(true);
         setActive(step);
         setLookup({ state: 'ok', error: '', step });
@@ -65,6 +76,25 @@ export default function RepairTracker({ t, locale }) {
   };
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  // Paylaşılan bağlantıdan (?kod=EMN-1042) veya son kullanılan koddan ön-doldurma.
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const fromUrl = (q.get('kod') || q.get('code') || '').trim();
+      const saved = localStorage.getItem('eman-track-code') || '';
+      const initial = /^[A-Za-z0-9-]{3,24}$/.test(fromUrl) ? fromUrl : /^[A-Za-z0-9-]{3,24}$/.test(saved) ? saved : '';
+      if (initial) setCode(initial);
+    } catch {}
+  }, []);
+
+  const copyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(code.trim());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
   const errorText = { invalid: tk.invalid, not_found: tk.notFound, rate_limited: tk.rateLimited, unavailable: tk.unavailable }[lookup.error] || tk.error;
 
   return (
@@ -81,10 +111,6 @@ export default function RepairTracker({ t, locale }) {
           <a href={site.trackingPortalUrl} target="_blank" rel="noopener noreferrer" className="btn btn-teal btn-lg">
             <Icon name="search" size={20} />
             <span>{trk.portalBtn}</span>
-          </a>
-          <a href={site.trackingAdminUrl} target="_blank" rel="noopener noreferrer" className="btn btn-navy btn-lg">
-            <Icon name="wrench" size={20} />
-            <span>{trk.adminBtn}</span>
           </a>
           <a href={waLink(waMsg)} className="btn btn-green btn-lg">
             <Icon name="whatsapp" size={20} />
@@ -141,15 +167,25 @@ export default function RepairTracker({ t, locale }) {
               <div className="track-result">
                 <span className="sample-badge">{tk.liveTag}</span>
                 <strong>{tk.resultLabel}: {tl.steps[lookup.step][0]}</strong>
+                <a className="track-portal-link" href={site.trackingPortalUrl} target="_blank" rel="noopener noreferrer">
+                  {tk.openPortal}
+                </a>
               </div>
             )}
             {lookup.state === 'error' && <p className="track-error" role="alert">{errorText}</p>}
           </div>
 
-          <a href={codeHref} className="btn btn-green btn-lg track-wa">
-            <Icon name="whatsapp" size={20} />
-            <span>{tl.codeBtn}</span>
-          </a>
+          <div className="code-actions">
+            <a href={codeHref} className="btn btn-green btn-lg track-wa">
+              <Icon name="whatsapp" size={20} />
+              <span>{live ? tk.shareResultBtn : tl.codeBtn}</span>
+            </a>
+            {trimmed && (
+              <button type="button" className="btn btn-lg btn-ghost" onClick={copyCode} aria-live="polite">
+                <span>{copied ? tk.copied : tk.copy}</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </section>

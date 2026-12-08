@@ -23,7 +23,6 @@ export const site = {
   },
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.emaniletisim.com',
   trackingPortalUrl: 'https://qrcodesy.site',
-  trackingAdminUrl: 'https://qrcodesy.site/admin.html',
   locales: ['ar', 'tr'],
   defaultLocale: 'ar',
   // ── GERÇEK VERİ ALANLARI ─────────────────────────────────────────────

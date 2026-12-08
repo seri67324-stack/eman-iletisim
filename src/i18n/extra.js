@@ -76,6 +76,11 @@ export const extraTr = {
     error: 'Sorgu sırasında bir hata oluştu. Lütfen tekrar deneyin.',
     resultLabel: 'Cihazınızın durumu',
     liveTag: 'Gerçek durum',
+    copy: 'Kodu kopyala',
+    copied: 'Kopyalandı',
+    shareResultBtn: 'Bu durumu WhatsApp ile paylaş',
+    resultMsg: 'Merhaba Eman İletişim (Gaziantep / Düztepe), takip kodum {0}. Sistemde durum: {1}. Bilgi almak istiyorum.',
+    openPortal: 'qrcodesy.site’te aç',
   },
   timeline: {
     badge: 'Canlı Süreç',
@@ -121,6 +126,12 @@ export const extraTr = {
     cta: 'Hazırım, WhatsApp ile haber ver',
     reset: 'Sıfırla',
     waMsg: 'Merhaba Eman İletişim (Gaziantep / Düztepe), cihazımı teslime hazırladım, ne zaman gelebilirim?',
+    modeLabel: 'Kontrol listesi türü',
+    modeDrop: 'Cihazı bırakırken',
+    modePick: 'Cihazı teslim alırken',
+    pickWaMsg: 'Merhaba Eman İletişim (Gaziantep / Düztepe), cihazımı teslim almaya geliyorum; kontrol listesini hazırladım.',
+    pickCta: 'Geliyorum, WhatsApp ile haber ver',
+    pickAllDone: 'Harika, teslim almaya hazırsınız!',
   },
 
   dropoffChecklist: {
@@ -133,6 +144,20 @@ export const extraTr = {
       { title: 'Önemli Veri Yedeği', desc: 'Cihaz açılıyorsa fotoğraf ve belgelerinizi yedekleyin; veri kurtarmada diske yeni dosya yazmayın.' },
       { title: 'Şifre / Ekran Kilidi', desc: 'Onarım sonrası test için gerekirse geçici erişim bilgisi hazırlayın.' },
       { title: 'Mevcut Çizik & Kırık', desc: 'Önceden var olan darbe ve çizikleri teslimde birlikte notlarız.' },
+    ],
+  },
+
+  pickupChecklist: {
+    badge: 'Teslim Sonrası Kontrol',
+    title: 'Cihaz Teslim Alma Kontrol Listesi',
+    subtitle:
+      'Cihazınızı Düztepe şubemizden alırken şu noktaları birlikte kontrol edelim; garanti ve fiş bilgileriniz de hazır olsun.',
+    items: [
+      { title: 'Cihaz Açılıyor mu?', desc: 'Cihazı açıp ekran, dokunmatik ve ses gibi temel işlevleri yerinde deneyin.' },
+      { title: 'Yapılan İşlem', desc: 'Değiştirilen parça ve yapılan işlemin servis fişindeki kayıtla aynı olduğunu doğrulayın.' },
+      { title: 'Garanti & Fiş', desc: 'Onarım garantisi süresini ve servis fişini teslim alırken yanınıza aldığınızdan emin olun.' },
+      { title: 'SIM, Kart & Aksesuar', desc: 'Bıraktığınız SIM, hafıza kartı, kılıf veya şarj aksesuarını eksiksiz teslim alın.' },
+      { title: 'Önceki Çizikler', desc: 'Teslimde not edilen mevcut çizik ve kırıklar dışında yeni bir iz olmadığını kontrol edin.' },
     ],
   },
 
@@ -216,6 +241,11 @@ export const extraAr = {
     error: 'حدث خطأ أثناء الاستعلام. يرجى المحاولة مرة أخرى.',
     resultLabel: 'حالة جهازك',
     liveTag: 'الحالة الفعلية',
+    copy: 'نسخ الرمز',
+    copied: 'تم النسخ',
+    shareResultBtn: 'شارك هذه الحالة عبر واتساب',
+    resultMsg: 'مرحباً أمان للاتصالات (غازي عنتاب - دوزتيبه)، رمز التتبع الخاص بي {0}. الحالة في النظام: {1}. أود الاستفسار.',
+    openPortal: 'فتح في qrcodesy.site',
   },
   timeline: {
     badge: 'مسار مباشر',
@@ -260,6 +290,12 @@ export const extraAr = {
     cta: 'أنا جاهز، أخبرهم عبر واتساب',
     reset: 'إعادة ضبط',
     waMsg: 'مرحباً أمان للاتصالات (غازي عنتاب - دوزتيبه)، جهّزت جهازي للتسليم، متى يمكنني الحضور؟',
+    modeLabel: 'نوع قائمة التحقق',
+    modeDrop: 'عند تسليم الجهاز لنا',
+    modePick: 'عند استلام الجهاز',
+    pickWaMsg: 'مرحباً أمان للاتصالات (غازي عنتاب - دوزتيبه)، سأحضر لاستلام جهازي وقد جهّزت قائمة التحقق.',
+    pickCta: 'أنا قادم، أخبرهم عبر واتساب',
+    pickAllDone: 'رائع، أنت جاهز لاستلام جهازك!',
   },
 
   dropoffChecklist: {
@@ -271,6 +307,19 @@ export const extraAr = {
       { title: 'نسخ احتياطي للبيانات', desc: 'إن كان الجهاز يعمل فاحفظ صورك ومستنداتك؛ وفي استعادة البيانات لا تحفظ ملفات جديدة.' },
       { title: 'رمز القفل', desc: 'جهّز بيانات الدخول المؤقتة لاختبار الجهاز بعد الصيانة عند الحاجة.' },
       { title: 'الخدوش والكسور السابقة', desc: 'نوثّق معاً أي آثار سابقة عند الاستلام.' },
+    ],
+  },
+
+  pickupChecklist: {
+    badge: 'الفحص بعد الصيانة',
+    title: 'قائمة التحقق عند استلام الجهاز',
+    subtitle: 'عند استلام جهازك من فرعنا في دوزتيبه لنراجع هذه النقاط معاً، ولتكن بيانات الضمان والوصل جاهزة.',
+    items: [
+      { title: 'هل يعمل الجهاز؟', desc: 'شغّل الجهاز وجرّب الشاشة واللمس والصوت في المكان.' },
+      { title: 'العمل المنجز', desc: 'تأكد أن القطع المستبدلة والعمل المنجز يطابقان المسجّل في وصل الخدمة.' },
+      { title: 'الضمان والوصل', desc: 'تأكد من معرفة مدة ضمان الصيانة وأخذ وصل الخدمة معك عند الاستلام.' },
+      { title: 'الشريحة والبطاقة والملحقات', desc: 'استلم الشريحة وبطاقة الذاكرة والغطاء والشاحن الذي أحضرته كاملة.' },
+      { title: 'الخدوش السابقة', desc: 'تأكد أنه لا توجد آثار جديدة غير الخدوش والكسور المسجّلة عند التسليم.' },
     ],
   },
 

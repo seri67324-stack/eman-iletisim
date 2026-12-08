@@ -98,9 +98,8 @@ const tr = {
     badge: 'Özel Servis Takip Sistemi · qrcodesy.site',
     title: 'Arıza & Servis Takip Portalı',
     subtitle:
-      'Canlı arıza ve servis takip işlemleriniz özel takip siteniz olan qrcodesy.site üzerinden yürütülmektedir. Aşağıdaki bağlantıyla doğrudan takip ekranına veya yönetim paneline geçebilirsiniz.',
+      'Canlı arıza ve servis takip işlemleriniz özel takip siteniz olan qrcodesy.site üzerinden yürütülmektedir. Aşağıdaki bağlantıyla doğrudan takip ekranına geçebilir veya takip kodunuzu tek dokunuşla WhatsApp’tan bize iletebilirsiniz.',
     portalBtn: 'qrcodesy.site Takip Ekranını Aç',
-    adminBtn: 'Yönetim Paneli (Admin)',
     portalNote:
       'Servis fiş numaranızla anlık durum sorgulamak için qrcodesy.site adresini kullanabilir veya takip numaranızı WhatsApp üzerinden bize iletebilirsiniz.',
     askStatusWa: 'Takip Kodu ile WhatsApp’tan Sor',
